@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Keepers — Privacy Policy &amp; KVKK / GDPR Notice</title>
+  <meta name="description" content="Little Keepers Privacy Policy, KVKK (6698) Aydınlatma Metni, GDPR &amp; CCPA Disclosure. 100% on-device photo curation — your family photos never leave your iPhone." />
+  <style>
+    :root {
+      --bg: #FCF8F3;
+      --card: #FFFFFF;
+      --ink: #241F1C;
+      --muted: #6C625B;
+      --primary: #E86F52;
+      --sage: #3D8B6C;
+      --border: #EAE0D5;
+      --soft-sage: #EDF7F2;
+      --soft-coral: #FEF2EE;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .badge-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #F08164, #E86F52);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(232, 111, 82, 0.25);
+    }
+    .brand-title { font-size: 19px; font-weight: 700; margin: 0; }
+    .brand-sub { font-size: 13px; color: var(--muted); margin: 0; }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .pledge {
+      background: var(--soft-sage);
+      border: 1px solid #C8E6D8;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 24px;
+    }
+    .pledge-title {
+      color: var(--sage);
+      font-weight: 700;
+      font-size: 15px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pledge p { margin: 0; font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 28px; line-height: 1.2; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 0 0 10px; color: var(--ink); }
+    .meta { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 8px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.3px; }
+    code {
+      background: #F4EDE5;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    [data-lang-section="tr"] { display: none; }
+    body.lang-tr [data-lang-section="en"] { display: none; }
+    body.lang-tr [data-lang-section="tr"] { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <div class="badge-icon">LK</div>
+        <div>
+          <p class="brand-title">Little Keepers</p>
+          <p class="brand-sub">Lionx Studio · Privacy &amp; Legal</p>
+        </div>
+      </a>
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" id="btn-en" type="button" onclick="setLang('en')">English</button>
+        <button class="lang-btn" id="btn-tr" type="button" onclick="setLang('tr')">Türkçe (KVKK)</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH SECTION -->
+    <main data-lang-section="en">
+      <h1>Privacy Policy &amp; Data Protection Notice</h1>
+      <p class="meta">Effective Date: December 10, 2026 · Bundle ID: <code>com.lionxstudio.littlekeepers</code> · Developer: Lionx Studio</p>
+
+      <div class="pledge">
+        <p class="pledge-title">100% On-Device Family Privacy Pledge</p>
+        <p><strong>Little Keepers never uploads, copies, transmits, sells, or stores your photos, videos, or facial analysis data on any external server.</strong> All burst grouping, sharpness, eye-openness, and smile analysis runs strictly on your iPhone using Apple's built-in PhotoKit, Vision, and Core Image frameworks with network image fetching disabled (<code>isNetworkAccessAllowed = false</code>).</p>
+      </div>
+
+      <section class="card">
+        <h2>1. Data We Do Not Collect (Apple Privacy Manifest)</h2>
+        <p>In full alignment with our iOS <code>PrivacyInfo.xcprivacy</code> manifest:</p>
+        <ul>
+          <li><strong>Tracking (<code>NSPrivacyTracking</code>):</strong> <code>false</code> — No IDFA, no cross-app tracking, no third-party advertising SDKs.</li>
+          <li><strong>Collected Data Types (<code>NSPrivacyCollectedDataTypes</code>):</strong> None — We operate no backend servers that store your personal photos or profile data.</li>
+          <li><strong>Children's Privacy (COPPA / GDPR-K):</strong> Little Keepers is a photo organization tool built for parents and adult caregivers. It contains no social feed, no public photo sharing, and no biometric identity database. Optional stat-only sharing cards are <strong>off by default</strong> and never contain photos.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. Strictly On-Device Processing &amp; Hardware Encryption</h2>
+        <ul>
+          <li><strong>Photo Library Access:</strong> You may grant Full Access or iOS <em>Selected Photos (Limited Access)</em>, and change or revoke access anytime in iPhone Settings.</li>
+          <li><strong>Zero Automatic Deletion:</strong> Little Keepers never deletes a photo on its own. Items you mark for cleanup are staged in the in-app <strong>Review Bin</strong>, and actual deletion occurs only after your explicit confirmation via Apple's native system dialog (moving items to iOS <em>Recently Deleted</em> for 30 days).</li>
+          <li><strong>Hardware-Encrypted Local Cache:</strong> Scan progress and non-biometric quality scores are cached exclusively inside your iPhone's sandboxed Application Support directory protected with iOS <code>NSFileProtectionComplete</code> hardware encryption. You can erase all local app data with one tap under <strong>Privacy &rarr; Erase All Local App Data &amp; Preferences</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Subscriptions, Lifetime Purchase &amp; Third-Party Receipt Verification</h2>
+        <p>Little Keepers offers optional Pro upgrades (Weekly $3.99, Annual $24.99 with optional 3-Day Free Trial, or one-time Lifetime $34.99; local currency equivalents shown in the App Store).</p>
+        <ul>
+          <li><strong>Apple In-App Purchase:</strong> All payments, renewals, trials, cancellations, and refunds are processed exclusively by Apple through your Apple Account. Lionx Studio never sees your credit card or banking details.</li>
+          <li><strong>RevenueCat Receipt Validation:</strong> We use RevenueCat solely to verify anonymous Apple StoreKit purchase entitlements and restore purchases across your devices. This step requires an internet connection only for receipt verification and never accesses your Photo Library.</li>
+          <li><strong>Optional Trial-End Reminder:</strong> The "Remind me 24h before trial ends" toggle is <strong>unchecked by default</strong> (explicit opt-in) and schedules a strictly local iOS notification on your device.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. Required Reason APIs (Apple Privacy Manifest)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Apple API Category</th>
+              <th>Declared Reason</th>
+              <th>Purpose in Little Keepers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>UserDefaults</code></td>
+              <td><code>CA92.1</code></td>
+              <td>Stores strictly app-local preferences (free cleanup count, stat-sharing opt-in).</td>
+            </tr>
+            <tr>
+              <td><code>FileTimestamp</code></td>
+              <td><code>C617.1</code></td>
+              <td>Reads local cache file metadata inside the app's own sandbox container.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>5. Your Rights (GDPR, CCPA/CPRA &amp; KVKK)</h2>
+        <p>Because Little Keepers stores your analysis cache solely on your device, you hold immediate, direct control over your data:</p>
+        <ul>
+          <li><strong>Right to Access &amp; Control:</strong> Inspect scanned counts and manage photo permissions anytime inside the app or iOS Settings.</li>
+          <li><strong>Right to Erasure ("Right to be Forgotten"):</strong> Tap <em>Privacy &rarr; Erase All Local App Data &amp; Preferences</em> or uninstall the app to permanently remove all local cache data.</li>
+          <li><strong>No Sale or Sharing of Personal Information (CCPA/CPRA):</strong> We do not sell or share personal data for cross-context behavioral advertising.</li>
+          <li><strong>Subscription Cancellation:</strong> Manage or cancel anytime via iPhone <em>Settings &rarr; Apple Account &rarr; Subscriptions</em> at least 24 hours before renewal.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>6. Contact &amp; Data Controller</h2>
+        <p><strong>Data Controller:</strong> Lionx Studio<br />
+        <strong>Privacy &amp; Support Contact:</strong> <a href="mailto:support@lionxstudio.com">support@lionxstudio.com</a><br />
+        <strong>Terms of Use:</strong> <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a></p>
+      </section>
+    </main>
+
+    <!-- TURKISH (KVKK) SECTION -->
+    <main data-lang-section="tr">
+      <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
+      <p class="meta">Yürürlük Tarihi: 10 Aralık 2026 · Uygulama Kimliği: <code>com.lionxstudio.littlekeepers</code> · Veri Sorumlusu: Lionx Studio</p>
+
+      <div class="pledge">
+        <p class="pledge-title">%100 Cihaz İçi Aile Gizliliği Taahhüdü</p>
+        <p><strong>Little Keepers, fotoğraflarınızı, videolarınızı veya yüz analizi verilerinizi hiçbir zaman harici bir sunucuya yüklemez, kopyalamaz, iletmez, satmaz veya saklamaz.</strong> Tüm seri çekim gruplama, netlik, göz açıklığı ve gülümseme analizleri, ağ üzerinden görsel indirme kapalıyken (<code>isNetworkAccessAllowed = false</code>) yalnızca kendi iPhone'unuzda Apple'ın yerleşik PhotoKit, Vision ve Core Image altyapılarıyla çalışır.</p>
+      </div>
+
+      <section class="card">
+        <h2>1. Veri Sorumlusu ve Aydınlatma Kapsamı (6698 Sayılı KVKK Md. 10)</h2>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca veri sorumlusu <strong>Lionx Studio</strong>'dur. Little Keepers, kişisel verilerinizi kendi sunucularına aktarmadan, gizlilik odaklı tasarım ("Privacy by Design") ilkesiyle yalnızca cihaz içinde çalışacak şekilde geliştirilmiştir.</p>
+        <ul>
+          <li><strong>Takip ve Reklam Yoktur:</strong> Uygulamada üçüncü taraf reklam SDK'sı, IDFA izlemesi veya uygulamalar arası takip (<code>NSPrivacyTracking = false</code>) kesinlikle bulunmaz.</li>
+          <li><strong>Yurt Dışına Fotoğraf Aktarımı Yoktur:</strong> Fotoğraflarınız ve biyometrik/görsel analiz sonuçlarınız cihazınızdan dışarı çıkmaz.</li>
+          <li><strong>Çocuk Gizliliği:</strong> Uygulama ebeveynler için geliştirilmiş bir fotoğraf düzenleme aracıdır. İstatistik paylaşım kartı varsayılan olarak <strong>kapalıdır</strong> ve açıldığında dahi hiçbir zaman fotoğraf içermez.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>2. Cihaz İçi İşleme, Donanım Şifrelemesi ve Güvenli Silme</h2>
+        <ul>
+          <li><strong>Sınırlı Erişim Seçeneği:</strong> iOS fotoğraf izni ekranında "Seçili Fotoğraflara Erişim" seçeneğini kullanabilir veya izni dilediğiniz an iPhone Ayarları üzerinden geri alabilirsiniz.</li>
+          <li><strong>Otomatik Silme Yoktur:</strong> Uygulama hiçbir fotoğrafı kendiliğinden silmez. Ayırdığınız fotoğraflar önce uygulama içi <strong>İnceleme Kutusu (Review Bin)</strong> alanına alınır; kalıcı işlem yalnızca sizin Apple sistem onay penceresinde onay vermenizle gerçekleşir (ve Apple'ın <em>Son Silinenler</em> klasöründe 30 gün daha korunur).</li>
+          <li><strong>Donanım Şifreli Yerel Önbellek:</strong> Tarama önbelleği yalnızca cihazınızın kapalı uygulama alanı içinde, Apple'ın donanım düzeyinde şifreleme standardı (<code>NSFileProtectionComplete</code>) ile korunur.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>3. Abonelik, Satın Alma ve İptal Şeffaflığı</h2>
+        <ul>
+          <li><strong>Apple Uygulama İçi Satın Alma:</strong> Haftalık ($3.99), 3 gün ücretsiz denemeli Yıllık ($24.99) veya tek seferlik Ömür Boyu ($34.99) paketlerin tüm ödeme, yenileme ve iade süreçleri doğrudan Apple üzerinden yürütülür; kart bilgileriniz Lionx Studio ile paylaşılmaz.</li>
+          <li><strong>Makbuz Doğrulama (RevenueCat):</strong> Yalnızca anonim satın alma yetkinizin doğrulanması ve "Satın Alımları Geri Yükle" işleminin çalışması için Apple StoreKit ve RevenueCat kullanılır. Bu işlem fotoğraf arşivinize erişmez.</li>
+          <li><strong>Açık Rızaya Dayalı Hatırlatıcı:</strong> Deneme süresi bitmeden 24 saat önce yerel bildirim alma seçeneği varsayılan olarak <strong>işaretli değildir</strong>; yalnızca açık onayınızla aktif olur.</li>
+          <li><strong>Kolay İptal:</strong> Aboneliklerinizi yenileme tarihinden en az 24 saat önce iPhone <em>Ayarlar &rarr; Apple Hesabı &rarr; Abonelikler</em> menüsünden tek dokunuşla iptal edebilirsiniz.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>4. KVKK Madde 11 Kapsamındaki Haklarınız</h2>
+        <p>KVKK'nın 11. maddesi kapsamındaki veri erişim, düzeltme ve silme haklarınızı doğrudan cihazınız üzerinden anında kullanabilirsiniz:</p>
+        <ul>
+          <li><strong>Tek Dokunuşla Veri Silme:</strong> Uygulama içindeki <em>Privacy &rarr; Erase All Local App Data &amp; Preferences</em> düğmesiyle tüm yerel tarama önbelleğini ve tercihlerinizi anında silebilirsiniz.</li>
+          <li><strong>Başvuru ve İletişim:</strong> Her türlü gizlilik talebiniz, soru veya KVKK başvurunuz için <a href="mailto:support@lionxstudio.com">support@lionxstudio.com</a> adresinden bize ulaşabilirsiniz.</li>
+        </ul>
+      </section>
+    </main>
+
+    <nav class="nav-links" aria-label="Legal navigation">
+      <a href="./index.html">Home</a>
+      <a href="./privacy.html">Privacy Policy &amp; KVKK</a>
+      <a href="./support.html">Support &amp; FAQ</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use (Apple Standard EULA)</a>
+    </nav>
+    <footer>
+      &copy; 2026 Lionx Studio · Little Keepers. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const isTr = lang === 'tr';
+      document.body.classList.toggle('lang-tr', isTr);
+      document.documentElement.lang = isTr ? 'tr' : 'en';
+      document.getElementById('btn-en').classList.toggle('active', !isTr);
+      document.getElementById('btn-tr').classList.toggle('active', isTr);
+    }
+    if (window.location.hash === '#tr' || (navigator.language && navigator.language.toLowerCase().startsWith('tr'))) {
+      setLang('tr');
+    }
+  </script>
+</body>
+</html>

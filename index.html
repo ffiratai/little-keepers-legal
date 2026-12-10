@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Keepers — Private On-Device Family Photo Curator</title>
+  <meta name="description" content="Keep every smile, clear the burst clutter — 100% on-device iOS photo curation by Lionx Studio." />
+  <style>
+    :root {
+      --bg: #FCF8F3;
+      --card: #FFFFFF;
+      --ink: #241F1C;
+      --muted: #6C625B;
+      --primary: #E86F52;
+      --sage: #3D8B6C;
+      --border: #EAE0D5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .hero {
+      max-width: 560px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(36, 31, 28, 0.05);
+    }
+    .icon {
+      width: 72px; height: 72px; border-radius: 18px;
+      background: linear-gradient(135deg, #F08164, #E86F52);
+      color: #fff; font-size: 28px; font-weight: 800;
+      display: grid; place-items: center; margin: 0 auto 18px;
+      box-shadow: 0 8px 20px rgba(232, 111, 82, 0.28);
+    }
+    h1 { font-size: 30px; margin: 0 0 8px; }
+    p { color: var(--muted); margin: 0 0 24px; font-size: 16px; line-height: 1.6; }
+    .pill {
+      display: inline-block;
+      background: #EDF7F2;
+      color: var(--sage);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+    .links {
+      display: grid;
+      gap: 10px;
+    }
+    .btn {
+      display: block;
+      padding: 13px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+    footer { margin-top: 22px; font-size: 12.5px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <div class="icon">LK</div>
+    <h1>Little Keepers</h1>
+    <div class="pill">100% On-Device Privacy · Zero Cloud Uploads</div>
+    <p>Keep every smile and gently clear burst photo clutter — processed strictly on your iPhone.</p>
+    <div class="links">
+      <a class="btn btn-primary" href="./privacy.html">Privacy Policy &amp; KVKK / GDPR Notice</a>
+      <a class="btn btn-secondary" href="./support.html">Support &amp; FAQ</a>
+      <a class="btn btn-secondary" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Terms of Use (Apple Standard EULA)</a>
+    </div>
+    <footer>&copy; 2026 Lionx Studio · <a href="mailto:support@lionxstudio.com" style="color:var(--primary);text-decoration:none;">support@lionxstudio.com</a></footer>
+  </main>
+</body>
+</html>
