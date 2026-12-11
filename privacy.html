@@ -182,12 +182,13 @@
       </div>
 
       <section class="card">
-        <h2>1. Data We Do Not Collect (Apple Privacy Manifest)</h2>
-        <p>In full alignment with our iOS <code>PrivacyInfo.xcprivacy</code> manifest:</p>
+        <h2>1. Data Declaration (Apple Privacy Manifest)</h2>
+        <p>In full alignment with our iOS <code>PrivacyInfo.xcprivacy</code> manifest and App Store Privacy label:</p>
         <ul>
           <li><strong>Tracking (<code>NSPrivacyTracking</code>):</strong> <code>false</code> — No IDFA, no cross-app tracking, no third-party advertising SDKs.</li>
-          <li><strong>Collected Data Types (<code>NSPrivacyCollectedDataTypes</code>):</strong> None — We operate no backend servers that store your personal photos or profile data.</li>
-          <li><strong>Children's Privacy (COPPA / GDPR-K):</strong> Little Keepers is a photo organization tool built for parents and adult caregivers. It contains no social feed, no public photo sharing, and no biometric identity database. Optional stat-only sharing cards are <strong>off by default</strong> and never contain photos.</li>
+          <li><strong>Purchase History (<code>NSPrivacyCollectedDataTypePurchaseHistory</code>):</strong> Collected solely via Apple StoreKit and RevenueCat for <em>App Functionality</em> (verifying active subscriptions/Lifetime unlocks and restoring purchases). It is <strong>not linked to your identity</strong> and <strong>not used for tracking</strong>.</li>
+          <li><strong>Photos, Videos &amp; Personal Data:</strong> Never collected, uploaded, or stored on any server.</li>
+          <li><strong>Family Privacy (COPPA / GDPR-K):</strong> Little Keepers is a photo organization tool built for parents and adult caregivers. It contains no social feed, no public photo sharing, and no biometric identity database.</li>
         </ul>
       </section>
 
@@ -196,17 +197,17 @@
         <ul>
           <li><strong>Photo Library Access:</strong> You may grant Full Access or iOS <em>Selected Photos (Limited Access)</em>, and change or revoke access anytime in iPhone Settings.</li>
           <li><strong>Zero Automatic Deletion:</strong> Little Keepers never deletes a photo on its own. Items you mark for cleanup are staged in the in-app <strong>Review Bin</strong>, and actual deletion occurs only after your explicit confirmation via Apple's native system dialog (moving items to iOS <em>Recently Deleted</em> for 30 days).</li>
-          <li><strong>Hardware-Encrypted Local Cache:</strong> Scan progress and non-biometric quality scores are cached exclusively inside your iPhone's sandboxed Application Support directory protected with iOS <code>NSFileProtectionComplete</code> hardware encryption. You can erase all local app data with one tap under <strong>Privacy &rarr; Erase All Local App Data &amp; Preferences</strong>.</li>
+          <li><strong>Hardware-Protected Local Cache:</strong> Scan progress and non-biometric quality scores are cached exclusively inside your iPhone's sandboxed Application Support directory protected with iOS <code>NSFileProtectionCompleteUntilFirstUserAuthentication</code> hardware encryption and excluded from iCloud Backup (<code>isExcludedFromBackup = true</code>). You can erase the local scan cache anytime under <strong>Privacy &rarr; Erase Local Scan Cache</strong>.</li>
         </ul>
       </section>
 
       <section class="card">
         <h2>3. Subscriptions, Lifetime Purchase &amp; Third-Party Receipt Verification</h2>
-        <p>Little Keepers offers optional Pro upgrades (Weekly $3.99, Annual $24.99 with optional 3-Day Free Trial, or one-time Lifetime $49.99; local currency equivalents shown in the App Store).</p>
+        <p>Little Keepers offers optional Pro upgrades (Weekly $3.99, Annual $24.99 with eligible 3-Day Free Trial, or one-time Lifetime $49.99; exact local currency prices are displayed dynamically from Apple's App Store).</p>
         <ul>
-          <li><strong>Apple In-App Purchase:</strong> All payments, renewals, trials, cancellations, and refunds are processed exclusively by Apple through your Apple Account. Lionx Studio never sees your credit card or banking details.</li>
-          <li><strong>RevenueCat Receipt Validation:</strong> We use RevenueCat solely to verify anonymous Apple StoreKit purchase entitlements and restore purchases across your devices. This step requires an internet connection only for receipt verification and never accesses your Photo Library.</li>
-          <li><strong>Optional Trial-End Reminder:</strong> The "Remind me 24h before trial ends" toggle is <strong>unchecked by default</strong> (explicit opt-in) and schedules a strictly local iOS notification on your device.</li>
+          <li><strong>Apple In-App Purchase:</strong> All payments, renewals, trials, cancellations, and refunds are processed exclusively by Apple through your Apple Account. We never see your credit card or banking details.</li>
+          <li><strong>RevenueCat Receipt Validation:</strong> We use RevenueCat solely to verify anonymous Apple StoreKit purchase history/entitlements and restore purchases across your devices. This step never accesses your Photo Library.</li>
+          <li><strong>Optional Trial-End Reminder:</strong> When eligible for the 3-day free trial, the "Remind me 24h before trial ends" toggle is <strong>unchecked by default</strong> (explicit opt-in) and schedules a strictly local iOS notification on your device.</li>
         </ul>
       </section>
 
@@ -224,7 +225,7 @@
             <tr>
               <td><code>UserDefaults</code></td>
               <td><code>CA92.1</code></td>
-              <td>Stores strictly app-local preferences (free cleanup count, stat-sharing opt-in).</td>
+              <td>Stores strictly app-local preferences (language, theme mode, onboarding completion, and free group count mirror).</td>
             </tr>
             <tr>
               <td><code>FileTimestamp</code></td>
@@ -240,7 +241,7 @@
         <p>Because Little Keepers stores your analysis cache solely on your device, you hold immediate, direct control over your data:</p>
         <ul>
           <li><strong>Right to Access &amp; Control:</strong> Inspect scanned counts and manage photo permissions anytime inside the app or iOS Settings.</li>
-          <li><strong>Right to Erasure ("Right to be Forgotten"):</strong> Tap <em>Privacy &rarr; Erase All Local App Data &amp; Preferences</em> or uninstall the app to permanently remove all local cache data.</li>
+          <li><strong>Right to Erasure ("Right to be Forgotten"):</strong> Tap <em>Privacy &rarr; Erase Local Scan Cache</em> to stop scanning and wipe the local SQLite database immediately, or uninstall the app.</li>
           <li><strong>No Sale or Sharing of Personal Information (CCPA/CPRA):</strong> We do not sell or share personal data for cross-context behavioral advertising.</li>
           <li><strong>Subscription Cancellation:</strong> Manage or cancel anytime via iPhone <em>Settings &rarr; Apple Account &rarr; Subscriptions</em> at least 24 hours before renewal.</li>
         </ul>
@@ -248,8 +249,8 @@
 
       <section class="card">
         <h2>6. Contact &amp; Data Controller</h2>
-        <p><strong>Data Controller:</strong> Lionx Studio<br />
-        <strong>Privacy &amp; Support Contact:</strong> <a href="mailto:support@lionxstudio.com">support@lionxstudio.com</a><br />
+        <p><strong>Data Controller:</strong> Furkan Firat (Individual Developer · Lionx Studio, Türkiye)<br />
+        <strong>Verified Privacy &amp; Support Email:</strong> <a href="mailto:firatfurkan@yahoo.com">firatfurkan@yahoo.com</a><br />
         <strong>Terms of Use:</strong> <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple Standard EULA</a></p>
       </section>
     </main>
@@ -257,7 +258,7 @@
     <!-- TURKISH (KVKK) SECTION -->
     <main data-lang-section="tr">
       <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
-      <p class="meta">Yürürlük Tarihi: 10 Aralık 2026 · Uygulama Kimliği: <code>com.lionxstudio.littlekeepers</code> · Veri Sorumlusu: Lionx Studio</p>
+      <p class="meta">Yürürlük Tarihi: 11 Aralık 2026 · Uygulama Kimliği: <code>com.lionxstudio.littlekeepers</code> · Veri Sorumlusu: Furkan Fırat (Lionx Studio, Türkiye)</p>
 
       <div class="pledge">
         <p class="pledge-title">%100 Cihaz İçi Aile Gizliliği Taahhüdü</p>
@@ -265,12 +266,12 @@
       </div>
 
       <section class="card">
-        <h2>1. Veri Sorumlusu ve Aydınlatma Kapsamı (6698 Sayılı KVKK Md. 10)</h2>
-        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca veri sorumlusu <strong>Lionx Studio</strong>'dur. Little Keepers, kişisel verilerinizi kendi sunucularına aktarmadan, gizlilik odaklı tasarım ("Privacy by Design") ilkesiyle yalnızca cihaz içinde çalışacak şekilde geliştirilmiştir.</p>
+        <h2>1. Veri Sorumlusu ve Toplanan Veri Beyanı (6698 Sayılı KVKK Md. 10)</h2>
+        <p>6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca veri sorumlusu <strong>Furkan Fırat (Bireysel Geliştirici — Lionx Studio, Türkiye)</strong>'tır.</p>
         <ul>
           <li><strong>Takip ve Reklam Yoktur:</strong> Uygulamada üçüncü taraf reklam SDK'sı, IDFA izlemesi veya uygulamalar arası takip (<code>NSPrivacyTracking = false</code>) kesinlikle bulunmaz.</li>
-          <li><strong>Yurt Dışına Fotoğraf Aktarımı Yoktur:</strong> Fotoğraflarınız ve biyometrik/görsel analiz sonuçlarınız cihazınızdan dışarı çıkmaz.</li>
-          <li><strong>Çocuk Gizliliği:</strong> Uygulama ebeveynler için geliştirilmiş bir fotoğraf düzenleme aracıdır. İstatistik paylaşım kartı varsayılan olarak <strong>kapalıdır</strong> ve açıldığında dahi hiçbir zaman fotoğraf içermez.</li>
+          <li><strong>Anonim Satın Alma Geçmişi (<code>Purchase History</code>):</strong> Uygulama içi abonelik ve Ömür Boyu satın almaların doğrulanması (<em>Uygulama İşlevselliği</em>) amacıyla Apple StoreKit ve RevenueCat üzerinden yalnızca kimliğinizle ilişkilendirilmeyen anonim satın alma yetki bilgisi işlenir; reklam veya takip için kullanılmaz.</li>
+          <li><strong>Yurt Dışına Fotoğraf Aktarımı Yoktur:</strong> Fotoğraflarınız, videolarınız ve görsel analiz sonuçlarınız asla cihazınızdan dışarı çıkmaz.</li>
         </ul>
       </section>
 
@@ -278,17 +279,17 @@
         <h2>2. Cihaz İçi İşleme, Donanım Şifrelemesi ve Güvenli Silme</h2>
         <ul>
           <li><strong>Sınırlı Erişim Seçeneği:</strong> iOS fotoğraf izni ekranında "Seçili Fotoğraflara Erişim" seçeneğini kullanabilir veya izni dilediğiniz an iPhone Ayarları üzerinden geri alabilirsiniz.</li>
-          <li><strong>Otomatik Silme Yoktur:</strong> Uygulama hiçbir fotoğrafı kendiliğinden silmez. Ayırdığınız fotoğraflar önce uygulama içi <strong>İnceleme Kutusu (Review Bin)</strong> alanına alınır; kalıcı işlem yalnızca sizin Apple sistem onay penceresinde onay vermenizle gerçekleşir (ve Apple'ın <em>Son Silinenler</em> klasöründe 30 gün daha korunur).</li>
-          <li><strong>Donanım Şifreli Yerel Önbellek:</strong> Tarama önbelleği yalnızca cihazınızın kapalı uygulama alanı içinde, Apple'ın donanım düzeyinde şifreleme standardı (<code>NSFileProtectionComplete</code>) ile korunur.</li>
+          <li><strong>Otomatik Silme Yoktur:</strong> Uygulama hiçbir fotoğraf veya videoyu kendiliğinden silmez. Ayırdığınız öğeler önce uygulama içi <strong>Silinecekler (Review Bin)</strong> alanına alınır; kalıcı işlem yalnızca sizin Apple sistem onay penceresinde onay vermenizle gerçekleşir (ve Apple'ın <em>Son Silinenler</em> klasöründe 30 gün daha korunur).</li>
+          <li><strong>Donanım Şifreli Yerel Önbellek:</strong> Tarama önbelleği yalnızca cihazınızın kapalı uygulama alanı içinde, Apple'ın donanım tabanlı <code>NSFileProtectionCompleteUntilFirstUserAuthentication</code> dosya korumasıyla saklanır ve iCloud yedeğinden hariç tutulur (<code>isExcludedFromBackup = true</code>).</li>
         </ul>
       </section>
 
       <section class="card">
         <h2>3. Abonelik, Satın Alma ve İptal Şeffaflığı</h2>
         <ul>
-          <li><strong>Apple Uygulama İçi Satın Alma:</strong> Haftalık ($3.99), 3 gün ücretsiz denemeli Yıllık ($24.99) veya tek seferlik Ömür Boyu ($49.99) paketlerin tüm ödeme, yenileme ve iade süreçleri doğrudan Apple üzerinden yürütülür; kart bilgileriniz Lionx Studio ile paylaşılmaz.</li>
-          <li><strong>Makbuz Doğrulama (RevenueCat):</strong> Yalnızca anonim satın alma yetkinizin doğrulanması ve "Satın Alımları Geri Yükle" işleminin çalışması için Apple StoreKit ve RevenueCat kullanılır. Bu işlem fotoğraf arşivinize erişmez.</li>
-          <li><strong>Açık Rızaya Dayalı Hatırlatıcı:</strong> Deneme süresi bitmeden 24 saat önce yerel bildirim alma seçeneği varsayılan olarak <strong>işaretli değildir</strong>; yalnızca açık onayınızla aktif olur.</li>
+          <li><strong>Apple Uygulama İçi Satın Alma:</strong> Haftalık ($3.99), uygun hesaplarda 3 gün ücretsiz denemeli Yıllık ($24.99) veya tek seferlik Ömür Boyu ($49.99; kesin yerel para birimi fiyatları App Store tarafından dinamik gösterilir) paketlerin tüm ödeme, yenileme ve iade süreçleri doğrudan Apple üzerinden yürütülür; kart bilgileriniz bizimle paylaşılmaz.</li>
+          <li><strong>Makbuz Doğrulama (RevenueCat):</strong> Yalnızca anonim satın alma geçmişi/yetkisinin doğrulanması ve "Satın Alımları Geri Yükle" işleminin çalışması için kullanılır. Bu işlem fotoğraf arşivinize erişmez.</li>
+          <li><strong>Açık Rızaya Dayalı Hatırlatıcı:</strong> Deneme hakkı uygun hesaplarda, süre bitmeden 24 saat önce yerel bildirim alma seçeneği varsayılan olarak <strong>işaretli değildir</strong>; yalnızca açık onayınızla aktif olur.</li>
           <li><strong>Kolay İptal:</strong> Aboneliklerinizi yenileme tarihinden en az 24 saat önce iPhone <em>Ayarlar &rarr; Apple Hesabı &rarr; Abonelikler</em> menüsünden tek dokunuşla iptal edebilirsiniz.</li>
         </ul>
       </section>
@@ -297,8 +298,8 @@
         <h2>4. KVKK Madde 11 Kapsamındaki Haklarınız</h2>
         <p>KVKK'nın 11. maddesi kapsamındaki veri erişim, düzeltme ve silme haklarınızı doğrudan cihazınız üzerinden anında kullanabilirsiniz:</p>
         <ul>
-          <li><strong>Tek Dokunuşla Veri Silme:</strong> Uygulama içindeki <em>Privacy &rarr; Erase All Local App Data &amp; Preferences</em> düğmesiyle tüm yerel tarama önbelleğini ve tercihlerinizi anında silebilirsiniz.</li>
-          <li><strong>Başvuru ve İletişim:</strong> Her türlü gizlilik talebiniz, soru veya KVKK başvurunuz için <a href="mailto:support@lionxstudio.com">support@lionxstudio.com</a> adresinden bize ulaşabilirsiniz.</li>
+          <li><strong>Yerel Önbelleği Silme:</strong> Uygulama içindeki <em>Gizlilik &rarr; Yerel Tarama Önbelleğini Sil</em> düğmesiyle devam eden taramayı durdurup yerel SQLite önbelleğini anında silebilirsiniz (Apple Fotoğraflarınıza dokunulmaz).</li>
+          <li><strong>Veri Sorumlusu &amp; Başvuru İletişimi:</strong> Furkan Fırat (Lionx Studio, Türkiye) — Her türlü gizlilik talebiniz veya KVKK başvurunuz için <a href="mailto:firatfurkan@yahoo.com">firatfurkan@yahoo.com</a> adresinden bize ulaşabilirsiniz.</li>
         </ul>
       </section>
     </main>
